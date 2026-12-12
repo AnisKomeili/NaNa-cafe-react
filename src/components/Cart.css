@@ -1,0 +1,49 @@
+/* دکمه سبد بالای سایت */
+.cart-btn { position: relative; width: 50px; height: 50px; border-radius: 50%; background: #fff; box-shadow: var(--shadow); color: var(--text); font-size: 18px; }
+.cart-btn__count { position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 20px; background: var(--primary); color: #fff; font-size: 12px; line-height: 22px; }
+
+/* دکمه افزودن روی کارت */
+.menu-card__add { position: absolute; top: 14px; right: 14px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 15px; box-shadow: var(--shadow); }
+.menu-card__add:hover { background: var(--primary-dark); }
+
+/* پنل کناری */
+.cart-overlay { position: fixed; inset: 0; z-index: 2000; background: rgba(52, 37, 29, .4); opacity: 0; visibility: hidden; transition: var(--transition); }
+.cart-overlay.show { opacity: 1; visibility: visible; }
+.cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 2001; display: flex; flex-direction: column; width: min(400px, 100%); background: var(--bg); box-shadow: var(--shadow); transform: translateX(100%); visibility: hidden; transition: var(--transition); }
+.cart-drawer.show { transform: translateX(0); visibility: visible; }
+.cart-drawer__header { display: flex; align-items: center; justify-content: space-between; padding: 22px; border-bottom: 1px solid var(--border); }
+.cart-drawer__header button { font-size: 22px; color: var(--text); }
+.cart-empty { margin: auto; color: var(--text-light); }
+.cart-items { flex: 1; overflow-y: auto; padding: 16px; }
+.cart-item { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding: 12px; background: #fff; border: 1px solid var(--border); border-radius: 18px; }
+.cart-item img { width: 70px; height: 70px; flex-shrink: 0; object-fit: cover; border-radius: 14px; background: #f3e5d2; }
+.cart-item__info { display: flex; flex: 1; flex-direction: column; gap: 6px; }
+.cart-item__info > span { font-size: 14px; color: var(--primary); }
+.cart-item__qty { display: flex; align-items: center; gap: 12px; }
+.cart-item__qty button { width: 28px; height: 28px; border-radius: 50%; background: #FFE9A8; color: #4f392c; }
+.cart-item__remove { color: #b5655a; }
+.cart-drawer__footer { padding: 22px; background: #fff; border-top: 1px solid var(--border); }
+.cart-drawer__footer > div { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 18px; }
+.cart-drawer__footer .btn { width: 100%; }
+.cart-drawer__footer .btn:disabled { opacity: .55; cursor: default; }
+
+/* نشانه‌های افزوده شدن */
+.menu-card__add.added, .menu-card__add.added:hover { background: #4e8a5a; }
+.cart-btn__count { animation: cart-pop .45s ease; }
+@keyframes cart-pop { 50% { transform: scale(1.6); } }
+.cart-toast { position: fixed; left: 50%; bottom: 30px; z-index: 1999; display: flex; align-items: center; gap: 10px; width: max-content; max-width: 90%; padding: 14px 22px; border-radius: 50px; background: var(--text); color: #fff; box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translate(-50%, 20px); transition: var(--transition); pointer-events: none; }
+.cart-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.cart-toast i { color: #9be0a8; font-size: 20px; }
+
+/* فرم سفارش */
+.cart-form { display: flex; flex: 1; flex-direction: column; gap: 12px; overflow-y: auto; padding: 20px; }
+.cart-form > * { flex-shrink: 0; }
+.cart-form input, .cart-form textarea { width: 100%; padding: 14px 16px; border: 1px solid var(--border); border-radius: 13px; background: #fff; color: var(--text); text-align: right; resize: none; }
+.cart-form input:focus, .cart-form textarea:focus { border-color: var(--primary); }
+.cart-type { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cart-type button { padding: 12px; border: 1px solid var(--border); border-radius: 30px; background: #fff; color: var(--text); }
+.cart-type button.active { background: #FFE9A8; border-color: #FFE9A8; font-weight: 600; }
+.cart-form__error { color: #c0392b; }
+.cart-form__back { color: var(--text-light); }
+.cart-done { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: auto; padding: 24px; text-align: center; }
+.cart-done i { font-size: 60px; color: #4e8a5a; }
